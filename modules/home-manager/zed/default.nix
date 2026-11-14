@@ -20,9 +20,9 @@ in
     package = pkgs.latest.zed-editor.overrideAttrs (old: {
       patches = (old.patches or [ ]) ++ [
         (pkgs.fetchpatch {
-          name = "zed-openai-model-discovery.patch";
-          url = "https://github.com/Ekhorn/zed/commit/fc445e998642b6d83ef2640f6f60093e9d1f8899.patch";
-          hash = "sha256-HgWsi4ZMs7/3pz91IKJ6AAok7wix71icvetOO7Q46/I=";
+          name = "openai-compatible-model-discovery";
+          url = "https://github.com/zed-industries/zed/compare/main...Ekhorn:zed:2495c9218190f2aa74c0fbfffcdde0fb1351a9d0.patch";
+          hash = "sha256-FXl3V0uHdpALEK5wCms4nrZyOkXTyIdWMMn0AiiMCUk=";
         })
       ];
     });
