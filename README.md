@@ -214,7 +214,7 @@ cat trace.log | rg jdtls
 ### Deploying to a remote host
 
 ```sh
-nixos-rebuild --target-host host --sudo switch --flake .#host --ask-sudo-password
+nixos-rebuild --target-host host --sudo --ask-sudo-password switch --flake .#host
 ```
 
 #### Troubleshooting
@@ -254,7 +254,7 @@ passwd user
 ```
 
 ```sh
-nixos-rebuild --target-host user@ip-address --use-remote-sudo switch --flake .#<configuration-name>
+nixos-rebuild --target-host user@ip-address --sudo --ask-sudo-password switch --flake .#<configuration-name>
 ```
 
 ### VMs
