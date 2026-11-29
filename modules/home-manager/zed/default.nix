@@ -3,6 +3,13 @@
 let
   tools = import ./tools.nix { inherit lib; };
   generate = import ./generate-skill.nix { inherit lib; };
+  patch = rec {
+    name = "openai-compatible-model-discovery";
+    base = "610ea4b8de1c6e887f03563f067278002f41256e"; # compat-v1.30.2
+    head_ = "012d6d5c775940d1205103030bd716fb6680cfd4";
+    url = "https://github.com/ekhorn/zed/compare/${base}...${head_}.patch";
+    hash = "sha256-0R14XrMEDQEzF4qOOoOIa3K/A8tw8P6YUNT3uGbr8Kw=";
+  };
 in
 {
   programs.zed-editor = {
@@ -17,14 +24,8 @@ in
       "nix"
       "toml"
     ];
-    package = pkgs.latest.zed-editor.overrideAttrs (old: {
-      patches = (old.patches or [ ]) ++ [
-        (pkgs.fetchpatch {
-          name = "openai-compatible-model-discovery";
-          url = "https://github.com/zed-industries/zed/compare/main...Ekhorn:zed:2495c9218190f2aa74c0fbfffcdde0fb1351a9d0.patch";
-          hash = "sha256-FXl3V0uHdpALEK5wCms4nrZyOkXTyIdWMMn0AiiMCUk=";
-        })
-      ];
+    package = pkgs.unstable.zed-editor.overrideAttrs (old: {
+      patches = (old.patches or [ ]) ++ [ (pkgs.fetchpatch { inherit (patch) url hash; }) ];
     });
     themes = {
       dark = ./theme.json;
