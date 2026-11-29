@@ -137,6 +137,7 @@ in
       patterns = generate.mkList tools.patterns;
     };
     # Global agent skills
+    ".agents/skills/ask-expert/SKILL.md".source = ./skills/ask-expert.md;
     ".agents/skills/unattended/SKILL.md".source = pkgs.replaceVars ./skills/unattended.md {
       allowed = generate.mkList tools.allowed;
       notAllowed = generate.mkList tools.notAllowed;
