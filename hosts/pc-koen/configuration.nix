@@ -48,7 +48,7 @@
           {
             name = ":${toString target}";
             value.extraConfig = ''
-              reverse_proxy http://192.168.223.107:${toString source}
+              reverse_proxy http://192.168.223.93:${toString source}
             '';
           }
         )
