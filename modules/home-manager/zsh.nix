@@ -96,7 +96,6 @@ in
       custom = "${omz_theme}";
       plugins = [
         "colored-man-pages"
-        "deno"
         "direnv"
         "docker"
         # "doctl"

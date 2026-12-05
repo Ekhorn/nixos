@@ -13,7 +13,6 @@
     clang
     cmake
     dconf2nix
-    unstable.deno
     deskflow
     dig
     discord

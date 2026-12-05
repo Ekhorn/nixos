@@ -40,41 +40,29 @@
         }
         {
           name = "typescript";
-          roots = [
-            "deno.json"
-            "deno.jsonc"
-            "package.json"
-          ];
-          file-types = [
-            "ts"
-            "tsx"
-          ];
           auto-format = true;
-          language-servers = [ "deno-lsp" ];
+        }
+        {
+          name = "tsx";
+          auto-format = true;
         }
         {
           name = "javascript";
-          roots = [
-            "deno.json"
-            "deno.jsonc"
-            "package.json"
-          ];
-          file-types = [
-            "js"
-            "jsx"
-          ];
           auto-format = true;
-          language-servers = [ "deno-lsp" ];
+        }
+        {
+          name = "jsx";
+          auto-format = true;
         }
       ];
       language-server = {
         jdtls = {
           command = "${pkgs.jdt-language-server}/bin/jdtls";
         };
-        deno-lsp = {
-          command = "deno";
-          args = [ "lsp" ];
-          config.deno.enable = true;
+        typescript-language-server = {
+          command = "${pkgs.typescript-language-server}/bin/typescript-language-server";
+          args = [ "--stdio" ];
+          config.hostInfo = "helix";
         };
       };
     };
