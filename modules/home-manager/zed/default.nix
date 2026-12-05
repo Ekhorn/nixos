@@ -24,7 +24,7 @@ in
       "nix"
       "toml"
     ];
-    package = pkgs.unstable.zed-editor.overrideAttrs (old: {
+    package = pkgs.zed-editor.overrideAttrs (old: {
       patches = (old.patches or [ ]) ++ [ (pkgs.fetchpatch { inherit (patch) url hash; }) ];
     });
     themes = {
