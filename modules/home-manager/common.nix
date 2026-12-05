@@ -24,6 +24,7 @@
     latest.firefox
     #(flameshot.override { enableWlrSupport = true; })
     #gcc
+    meld
     mesa-demos
     gimp
     go
