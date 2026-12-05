@@ -115,8 +115,8 @@
     flake = "/home/${config.user.username}/develop/nixos";
     flags = [
       "-L" # print build logs
-      "--update-input"
-      "latest"
+      "--update-input=stable"
+      "--update-input=unstable"
     ];
     dates = "06:00";
   };

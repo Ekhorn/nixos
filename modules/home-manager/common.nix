@@ -9,7 +9,7 @@
     adwaita-icon-theme
     awscli2
     bc
-    latest.chromium
+    chromium
     clang
     cmake
     dconf2nix
@@ -20,7 +20,7 @@
     fastfetch
     fd
     file-roller
-    latest.firefox
+    firefox
     #(flameshot.override { enableWlrSupport = true; })
     #gcc
     meld
@@ -60,7 +60,7 @@
     seahorse
     spice-vdagent
     sqlite
-    latest.thunderbird
+    thunderbird
     tree-sitter
     unzip
     vhs

@@ -5,8 +5,4 @@ final: prev: {
     system = final.stdenv.hostPlatform.system;
     config = final.config;
   };
-  latest = import inputs.latest {
-    system = final.stdenv.hostPlatform.system;
-    config = final.config;
-  };
 }

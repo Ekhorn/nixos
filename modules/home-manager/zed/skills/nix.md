@@ -9,7 +9,7 @@ values in this NixOS configuration.
 ### Find declarations
 
 ```sh
-# NixOS modules (replace <source> with stable, unstable, or latest)
+# NixOS modules (replace <source> with stable or unstable)
 nix eval --raw '.#debug.sources.<source>' | xargs -I{} rg -n -C 3 'option' '{}/nixos/modules'
 # Home Manager modules
 nix eval --raw '.#debug.sources.home-manager' | xargs -I{} rg -n -C 3 'option' '{}/modules'

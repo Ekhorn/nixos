@@ -3,7 +3,6 @@
   inputs = {
     stable.url = "github:NixOS/nixpkgs/nixos-26.11";
     unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-    latest.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "stable";
@@ -25,7 +24,6 @@
       self,
       stable,
       unstable,
-      latest,
       home-manager,
       disko,
       microvm,
@@ -141,7 +139,6 @@
         sources = {
           stable = inputs.stable.outPath;
           unstable = inputs.unstable.outPath;
-          latest = inputs.latest.outPath;
           home-manager = inputs.home-manager.outPath;
         };
       };
