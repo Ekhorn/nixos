@@ -9,7 +9,6 @@
 
   home.packages = with pkgs; [
     adwaita-icon-theme
-    firefox
     # hyprcursor
     # hyprpicker
     # hyprshot

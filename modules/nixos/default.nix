@@ -4,6 +4,7 @@
   build-vm = import ./build-vm.nix;
   common = import ./common.nix;
   docker = import ./docker.nix;
+  firefox = import ./firefox.nix;
   gnome = import ./gnome.nix;
   # greetd = import ./greetd.nix;
   # hyprland = import ./hyprland.nix;

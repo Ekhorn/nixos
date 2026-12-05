@@ -55,7 +55,6 @@ in
   nixpkgs.config.allowUnfree = true;
 
   programs.dconf.enable = true;
-  programs.firefox.enable = true;
 
   security.polkit.enable = true;
   security.rtkit.enable = true;
