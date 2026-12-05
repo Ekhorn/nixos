@@ -110,7 +110,7 @@
       application-list = [
         "dev.zed.Zed.desktop:1"
         "firefox.desktop:2"
-        "obsidian.desktop:3"
+        "md.obsidian.Obsidian.desktop:3"
       ];
     };
 
