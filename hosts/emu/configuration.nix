@@ -7,7 +7,7 @@
 }:
 
 let
-  tuigreet = "${pkgs.greetd.tuigreet}/bin/tuigreet";
+  tuigreet-bin = "${pkgs.tuigreet}/bin/tuigreet";
   hyprland-session = "${pkgs.hyprland}/share/wayland-sessions";
 in
 {
@@ -28,7 +28,7 @@ in
 
   environment.systemPackages = with pkgs; [
     alacritty
-    greetd.tuigreet
+    tuigreet
     nautilus
   ];
 
@@ -64,7 +64,7 @@ in
   #   enable = true;
   #   settings = {
   #     default_session = {
-  #       command = "${tuigreet} --time --time-format '%H:%M | %a * %h | %F' --remember --remember-session --sessions ${hyprland-session}";
+  #       command = "${tuigreet-bin} --time --time-format '%H:%M | %a * %h | %F' --remember --remember-session --sessions ${hyprland-session}";
   #       user = "emu";
   #     };
   #   };

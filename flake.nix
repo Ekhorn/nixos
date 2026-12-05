@@ -1,11 +1,11 @@
 {
   description = "My NixOS config";
   inputs = {
-    stable.url = "github:NixOS/nixpkgs/nixos-26.05";
+    stable.url = "github:NixOS/nixpkgs/nixos-26.11";
     unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     latest.url = "github:NixOS/nixpkgs/nixos-unstable";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "stable";
     };
     disko = {
@@ -37,20 +37,13 @@
     let
       inherit (self) outputs;
 
-      # Using nixpkgs.lib.systems.flakeExposed systems,
-      # see https://github.com/NixOS/nixpkgs/blob/5d65a618c663db71662a434a3d5887f2ee7f0a1f/lib/systems/flake-systems.nix
-      forAllSystems = f: builtins.mapAttrs f stable.legacyPackages;
-      unsupported_systems = [
-        # Tier 3
-        "armv6l-linux"
-        "armv7l-linux"
-        "i686-linux"
-        # Tier 6
-        "powerpc64le-linux"
-        # Unknown
-        "riscv64-linux"
+      systems = [
+        "x86_64-linux"
+        "aarch64-linux"
+        "aarch64-darwin"
       ];
-      isUnsupported = system: builtins.any (s: system == s) unsupported_systems;
+
+      forAllSystems = f: stable.lib.genAttrs systems (system: f system stable.legacyPackages.${system});
 
       mkAnywhere =
         configuration: device:
@@ -94,14 +87,12 @@
     in
     {
       apps = forAllSystems (
-        system: pkgs:
-        pkgs.lib.optionalAttrs pkgs.stdenv.isLinux {
+        system: _:
+        stable.lib.optionalAttrs ((stable.lib.systems.elaborate system).isLinux) {
           dev-box = {
             type = "app";
             program = "${self.packages.${system}.dev-box}/bin/dev-box";
           };
-        }
-        // pkgs.lib.optionalAttrs (pkgs.stdenv.isLinux && !isUnsupported system) {
           dev-vm = {
             type = "app";
             program = "${self.packages.${system}.dev-vm}/bin/dev-vm";
@@ -112,8 +103,7 @@
       formatter = forAllSystems (system: pkgs: pkgs.nixfmt-rs);
 
       devShells = forAllSystems (
-        system: pkgs:
-        pkgs.lib.optionalAttrs (!isUnsupported system && system != "x86_64-freebsd") {
+        system: pkgs: {
           default = mkShell ./shells/default.nix pkgs;
           playwright = mkShell ./shells/playwright.nix pkgs;
           openremote = mkShell ./shells/openremote.nix pkgs;
@@ -137,18 +127,16 @@
 
       packages = forAllSystems (
         system: pkgs:
-        (pkgs.lib.optionalAttrs pkgs.stdenv.isLinux (
+        stable.lib.optionalAttrs ((stable.lib.systems.elaborate system).isLinux) (
           builtins.mapAttrs (host: mkVmRunner system pkgs) self.nixosConfigurations
-        ))
-        // pkgs.lib.optionalAttrs pkgs.stdenv.isLinux {
-          dev-box = import ./packages/dev-box.nix { inherit pkgs; };
-        }
-        // pkgs.lib.optionalAttrs (pkgs.stdenv.isLinux && !isUnsupported system) {
-          dev-vm = import ./packages/dev-vm.nix {
-            inherit pkgs system microvm;
-            nixosSystem = stable.lib.nixosSystem;
-          };
-        }
+          // {
+            dev-box = import ./packages/dev-box.nix { inherit pkgs; };
+            dev-vm = import ./packages/dev-vm.nix {
+              inherit pkgs system microvm;
+              nixosSystem = stable.lib.nixosSystem;
+            };
+          }
+        )
       );
 
       debug = {

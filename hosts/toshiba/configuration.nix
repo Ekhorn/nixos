@@ -30,7 +30,6 @@
     gnome-characters
     gnome-connections
     gnome-music
-    gnome-photos
     gnome-terminal
     gnome-tour
     # video player

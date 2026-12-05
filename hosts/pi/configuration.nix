@@ -38,7 +38,6 @@
     geary # email reader
     gnome-characters
     gnome-music
-    gnome-photos
     gnome-terminal
     gnome-tour
     # video player

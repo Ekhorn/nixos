@@ -124,7 +124,8 @@
   unfree.enable = true;
   unfree.packages = [
     "discord"
-    "idea"
+    "discord-unwrapped"
+    "intellij-idea"
     "obsidian"
   ];
 }

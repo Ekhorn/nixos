@@ -9,7 +9,7 @@
   services.nextcloud = {
     enable = true;
     configureRedis = true;
-    package = pkgs.nextcloud33;
+    package = pkgs.nextcloud34;
 
     hostName = nextcloud.domain;
     https = true;
@@ -23,7 +23,6 @@
     };
 
     config = {
-      adminpassFile = "/etc/nextcloud-admin-pass";
       dbtype = "sqlite";
     };
 

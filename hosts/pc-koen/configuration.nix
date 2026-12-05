@@ -36,7 +36,7 @@
     enable = true;
     host = "0.0.0.0";
     loadModels = [ ];
-    models = "/mnt/nvme/ai/ollama/models";
+    modelsDir = "/mnt/nvme/ai/ollama/models";
     package = pkgs.latest.ollama-vulkan;
   };
   services.caddy = {
