@@ -62,6 +62,13 @@
 
   programs.dconf.enable = true;
   programs.direnv.enable = true;
+  # The git config the root-run autoUpgrade uses.
+  programs.git = {
+    enable = true;
+    config = {
+      safe.directory = "/home/${config.user.username}/develop/nixos";
+    };
+  };
   programs.gnupg = {
     agent.enable = true;
     agent.pinentryPackage = pkgs.pinentry-gnome3;
@@ -99,6 +106,19 @@
     enable = true;
     user = config.user.username;
     configDir = "/home/${config.user.username}/.local/state/syncthing";
+  };
+
+  system.autoUpgrade = {
+    enable = true;
+    # A plain path resolves to git+file: copies only git-tracked files
+    # into the store
+    flake = "/home/${config.user.username}/develop/nixos";
+    flags = [
+      "-L" # print build logs
+      "--update-input"
+      "latest"
+    ];
+    dates = "06:00";
   };
 
   unfree.enable = true;

@@ -47,17 +47,6 @@
   services.xserver.videoDrivers = [ "displaylink" ];
 
   system.stateVersion = "25.11";
-  system.autoUpgrade = {
-    enable = true;
-    flake = "path:/home/${config.user.username}/develop/nixos";
-    flags = [
-      "-L" # print build logs
-      "--update-input"
-      "latest"
-      "--commit-lock-file"
-    ];
-    dates = "06:00";
-  };
 
   systemd.services = {
     dlm.wantedBy = [ "multi-user.target" ];
