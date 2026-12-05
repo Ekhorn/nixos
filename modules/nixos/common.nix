@@ -53,6 +53,7 @@
   };
 
   nix.settings = {
+    min-free = 100 * 1024 * 1024 * 1024; # 100 GiB
     experimental-features = [
       "nix-command"
       "flakes"
