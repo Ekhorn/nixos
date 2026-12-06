@@ -47,6 +47,9 @@ in
     users.groups.guest = { };
 
     # Essential overwrites
+    # qemu-vm overrides luks, swap and fileSystems but not resumeDevice:
+    # resume= would hang the initrd waiting for /dev/mapper/crypted.
+    boot.resumeDevice = lib.mkVMOverride "";
     user.username = lib.mkVMOverride user;
     users.users.${user} = {
       initialPassword = lib.mkVMOverride "test";
