@@ -21,7 +21,7 @@ in
       test = "sudo nixos-rebuild test";
       ta = "tmux attach";
       zed = "zeditor";
-      dbd = "dev-box-diff";
+      dvd = "dev-vm-diff";
     };
 
     initContent =
@@ -46,7 +46,7 @@ in
             "$user_profiles_garbage" --delete-older-than "$1"
           fi
         }
-        dev-box-diff() {
+        dev-vm-diff() {
           local git_root project_dir
           if ! git_root=$(git rev-parse --show-toplevel 2>/dev/null); then
             echo "dbd: not inside a git repository" >&2

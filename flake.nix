@@ -84,10 +84,6 @@
       apps = forAllSystems (
         system: _:
         stable.lib.optionalAttrs ((stable.lib.systems.elaborate system).isLinux) {
-          dev-box = {
-            type = "app";
-            program = "${self.packages.${system}.dev-box}/bin/dev-box";
-          };
           dev-vm = {
             type = "app";
             program = "${self.packages.${system}.dev-vm}/bin/dev-vm";
@@ -125,7 +121,6 @@
         stable.lib.optionalAttrs ((stable.lib.systems.elaborate system).isLinux) (
           builtins.mapAttrs (host: mkVmRunner system pkgs) self.nixosConfigurations
           // {
-            dev-box = import ./packages/dev-box.nix { inherit pkgs; };
             dev-vm = import ./packages/dev-vm.nix {
               inherit pkgs system microvm;
               nixosSystem = stable.lib.nixosSystem;
