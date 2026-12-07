@@ -100,6 +100,13 @@ in
       };
 
       lsp = {
+        nil = {
+          settings = {
+            # Run `nix flake archive` automatically instead of asking whenever
+            # flake inputs are missing from the store.
+            nix.flake.autoArchive = true;
+          };
+        };
         texlab = {
           settings = {
             texlab = {
