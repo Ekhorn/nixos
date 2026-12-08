@@ -3,8 +3,8 @@
 }:
 
 let
-  commit = "7cc8a6b08a51d3fd23b9c4fd2493e7e888e88507"; # 1.59.1
-  sha256 = "sha256:0i62ss2y3bv5jc9dwydvrnc3dl5x0hpg2q4i5plj6h7d5x9wlard";
+  commit = "f2676046a1cba86d6f86a64f5b6d427b2f4dec96"; # 1.61.1
+  sha256 = "sha256-Iwqi/HUUut0bmViXcTIlD00Ae7uUk1LzNUD/Xfkz8nI=";
   playwrightShell = import ./playwright.nix { inherit pkgs commit sha256; };
 in
 pkgs.mkShellNoCC {
