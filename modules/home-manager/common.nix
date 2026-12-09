@@ -30,7 +30,7 @@
     kubernetes-helm
     htop
     jdk21_headless
-    jetbrains.idea
+    intellij-idea
     jq
     kubectl
     libreoffice
