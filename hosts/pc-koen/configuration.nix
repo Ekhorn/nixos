@@ -85,10 +85,6 @@
     "steam"
     "steam-unwrapped"
     "vintagestory"
-    # "cuda_cudart"
-    # "cuda_nvcc"
-    # "cuda_cccl"
-    # "libcublas"
   ];
 
   # Don't forget to set a password with ‘passwd’.
