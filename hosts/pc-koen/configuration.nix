@@ -27,7 +27,10 @@
 
   networking.hostName = "pc-koen";
   networking.networkmanager.enable = true;
-  networking.firewall.interfaces.enp6s0.allowedTCPPorts = [ 42420 ];
+  networking.firewall.interfaces.enp7s0.allowedTCPPorts = [
+    42420
+    3389
+  ];
 
   programs.steam.enable = true;
 
