@@ -40,7 +40,6 @@
     gnumake
     nil
     package-version-server
-    nixos-anywhere
     nodejs
     obsidian
     obs-studio

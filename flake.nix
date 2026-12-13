@@ -16,6 +16,9 @@
     microvm.url = "github:microvm-nix/microvm.nix";
     microvm.inputs.nixpkgs.follows = "stable";
 
+    nixos-anywhere-src.url = "github:nix-community/nixos-anywhere/1.14.0";
+    nixos-anywhere-src.flake = false;
+
     nixos-hardware.url = "github:NixOS/nixos-hardware/72674a6b5599e844c045ae7449ba91f803d44ebc";
   };
 
@@ -108,6 +111,7 @@
         laptop-koen = mkNixos ./hosts/laptop-koen/configuration.nix ./overlays;
         pc-koen = mkNixos ./hosts/pc-koen/configuration.nix ./overlays;
         toshiba = mkNixos ./hosts/toshiba/configuration.nix ./overlays;
+        tuxtop = mkAnywhere ./hosts/tuxtop/configuration.nix "/dev/nvme0n1";
         pi = mkPi ./hosts/pi/configuration.nix ./overlays;
         main = mkAnywhere ./hosts/anywhere/main/configuration.nix "/dev/sda";
         spaced = mkAnywhere ./hosts/anywhere/spaced/configuration.nix "/dev/sda";
@@ -125,6 +129,8 @@
               inherit pkgs system microvm;
               nixosSystem = stable.lib.nixosSystem;
             };
+            # Passthrough so `nixos-anywhere` works with the locked input.
+            nixos-anywhere = pkgs.callPackage "${inputs.nixos-anywhere-src}/src" { };
           }
         )
       );
