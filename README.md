@@ -1,6 +1,54 @@
 # NixOS Configuration
 
-### Minimal Installation
+To install a host from this NixOS configuration on any Linux system see the instructions below.
+
+To try out a host first see [VMs](#vms).
+
+## Requirements
+
+All instructions assume commands are run inside the repo directory with [Nix installed](https://nixos.org/download/). To run a specific revision without cloning:
+
+```sh
+nix run github:Ekhorn/nixos/<rev>#<...>
+```
+
+## Installation
+
+The recommended path is to install from a second system over SSH using this flake's pinned `nixos-anywhere` package. The following should suffice if the target system is booted from NixOS e.g. the NixOS installer. If not, include the `kexec` phase (skip reboot until the user password is set).
+
+```sh
+nix run .#nixos-anywhere -- \
+  --flake .#<host> \
+  --target-host root@<ip address> \
+  --phases disko,install \
+  --generate-hardware-config nixos-generate-config ./hosts/<host>/hardware.nix
+```
+
+For disko-managed hosts, declare the layout and mounts in disko. `--phases disko,install` is destructive by default. Hosts without disko should follow the manual installation and formatting instructions below. `hardware.nix` and `fileSystems` do not create partitions or make missing devices valid.
+
+Generating the hardware config is only needed on initial installation. To regenerate it run the following on the installed host:
+
+```sh
+sudo nixos-generate-config --no-filesystems --show-hardware-config > hosts/<host>/hardware-configuration.nix
+```
+
+Without a second system, boot the target from the NixOS installer USB:
+
+```sh
+nix build .#nixosConfigurations.<host>.config.system.build.diskoScript
+sudo ./result                               # partitions + LUKS format
+sudo nixos-install --flake .#<host>         # installs to /mnt, installs bootloader
+```
+
+Set the user password inside the mounted installation and reboot:
+
+```sh
+nixos-enter -c 'passwd <user>'
+reboot
+```
+
+<details>
+<summary>Manual installation steps</summary>
 
 Based on <https://nixos.org/manual/nixos/stable/#sec-installation-manual>
 
@@ -9,7 +57,7 @@ sudo -i
 ```
 
 <details>
-  <summary>Configure wifi</summary>
+<summary>Configure Wi-Fi</summary>
 
 ```sh
 sudo systemctl start wpa_supplicant
@@ -72,7 +120,7 @@ Configure `hostname`, enable `networking.networkmanager.enable`, set `user` with
 nano /mnt/etc/nixos/configuration.nix
 ```
 
-Install nixos
+Install NixOS
 
 ```sh
 nixos-install
@@ -85,40 +133,10 @@ nixos-enter --root /mnt -c 'passwd user'
 reboot
 ```
 
-### Setup
+</details>
 
-Assuming the repo is cloned (use `nmtui` for wifi).
-
-```sh
-cd develop/nixos
-```
-
-Copy the hardware configuration to the host directory.
-
-```sh
-cp /etc/nixos/hardware-configuration.nix hosts/my-host
-```
-
-Wipe the old nixos configuration.
-
-```sh
-sudo rm -rf /etc/nixos/*
-```
-
-Symlink new configuration.
-
-```sh
-sudo ln -s $(pwd)/flake.nix /etc/nixos/flake.nix
-```
-
-Lastly, rebuild the nixos configuration and reboot.
-
-```sh
-sudo nixos-rebuild switch .#my-host
-reboot
-```
-
-### Post-install Secrets Configuration
+<details>
+<summary>Post-install Secrets Configuration</summary>
 
 Update password manager.
 
@@ -126,7 +144,7 @@ Update password manager.
 keepassxc ~/Desktop/$USER.kdbx
 ```
 
-Create and add new ssh key.
+Create and add a new SSH key.
 
 ```sh
 ssh-keygen
@@ -142,7 +160,7 @@ nix shell nixpkgs#libsecret
 secret-tool store --label="Unlock password for id_*" unique ssh-store:$HOME/.ssh/id_*
 ```
 
-Then copy GPG from other system, you may need to reboot the system.
+Then copy GPG from the other system. You may need to reboot the system.
 
 ```sh
 ssh other@hostname 'gpg --export-secret-keys -a "$(gpg -K | rg -o "[A-F0-9]{40}")"' | gpg --import
@@ -150,9 +168,12 @@ gpg --edit-key "$(gpg -K | rg -o "[A-F0-9]{40}")"
 seahorse
 ```
 
-### Mounting drives
+</details>
 
-<!-- TODO: consider disko configs?? -->
+<details>
+<summary>Mounting drives</summary>
+
+<!-- TODO: declare these in the host's disko config once the disk.destroy safety model lands -->
 
 List drives
 
@@ -163,7 +184,7 @@ lsblk -f -o NAME,UUID,FSTYPE,SIZE
 Set drive to mount
 
 ```sh
-hx hosts/new-host/hardware-configuration.nix
+hx hosts/<host>/hardware-configuration.nix
 ```
 
 ```nix
@@ -173,19 +194,10 @@ fileSystems."/mnt/hdd" =
   };
 ```
 
-### Adding a swap file
+</details>
 
-Add the following to your `hardware-configuration.nix`.
-
-```nix
-  swapDevices = [
-    {
-      device = "/var/lib/swapfile";
-      size = 64 * 1024; # 64GB
-    }
-```
-
-### Troubleshooting
+<details>
+<summary>Troubleshooting</summary>
 
 **Reformatting drive while still in hardware-config**
 
@@ -195,71 +207,27 @@ tune2fs -U <UUID> /dev/sdX
 reboot
 ```
 
-**Zed editor Java JDTLS oneshot error**
-
-```sh
-rm -r /tmp/jdtls-*
-```
-
-<details>
-  <summary>Figured out through</summary>
-
-```sh
-strace -f -o trace.log zeditor --foreground .
-cat trace.log | rg jdtls
-```
-
 </details>
 
-### Deploying to a remote host
+### Rebuilding a remote host
 
 ```sh
 nixos-rebuild --target-host host --sudo --ask-sudo-password switch --flake .#host
 ```
 
-#### Troubleshooting
-
 If remote builds aren't working you can always copy the config to the remote
 and build on the remote (potentially at the cost of a slower build).
 
-```sh
-sudo nixos-rebuild switch --flake .#host
-```
-
-### NixOS Anywhere
-
-```sh
-nix run github:nix-community/nixos-anywhere -- \
-  --generate-hardware-config nixos-generate-config ./<configuration-name>/hardware-configuration.nix --no-substitute-on-destination \
-  --flake .#<configuration-name> root@<ip address>
-```
-
-```sh
-ssh user@<ip address>
-ssh root@<ip address>
-passwd user
-```
-
-```nix
-  services.openssh = {
-    enable = true;
-    ports = [ 22 ];
-    settings = {
-      # PasswordAuthentication = false;
-      # PermitRootLogin = "no";
-      # UsePAM = false;
-      # KbdInteractiveAuthentication = false;
-    };
-  };
-```
-
-```sh
-nixos-rebuild --target-host user@ip-address --sudo --ask-sudo-password switch --flake .#<configuration-name>
-```
-
 ### VMs
 
-#### Resize disk
+You can build and virtualize any host using:
+
+```sh
+nix run .#<host>
+```
+
+<details>
+<summary>Manual disk resize</summary>
 
 **Host**
 
@@ -277,32 +245,6 @@ sudo parted /dev/vda
 > quit
 sudo resize2fs /dev/vda1
 df -h
-```
-
-#### Troubleshooting
-
-**After updating firmware**
-
-Error: Unable to find 'efi' firmware that is compatible with the current version
-
-Update the firmware path in the VM configuration.
-
-<details>
-  <summary>Find paths</summary>
-
-```sh
-fd secure-code /nix/store/
-/nix/store/ddf1vssb23g4jbdivhfgwi0iaimpz7my-qemu-9.1.3/share/qemu/edk2-x86_64-secure-code.fd
-/nix/store/ddf1vssb23g4jbdivhfgwi0iaimpz7my-qemu-9.1.3/share/qemu/edk2-i386-secure-code.fd
-/nix/store/sq4s9m7n5nj6asjddbbr46wnxp42sxrg-qemu-9.1.2/share/qemu/edk2-x86_64-secure-code.fd
-/nix/store/sq4s9m7n5nj6asjddbbr46wnxp42sxrg-qemu-9.1.2/share/qemu/edk2-i386-secure-code.fd
-fd vars.fd /nix/store
-/nix/store/ddf1vssb23g4jbdivhfgwi0iaimpz7my-qemu-9.1.3/share/qemu/edk2-arm-vars.fd
-/nix/store/ddf1vssb23g4jbdivhfgwi0iaimpz7my-qemu-9.1.3/share/qemu/edk2-riscv-vars.fd
-/nix/store/ddf1vssb23g4jbdivhfgwi0iaimpz7my-qemu-9.1.3/share/qemu/edk2-i386-vars.fd
-/nix/store/sq4s9m7n5nj6asjddbbr46wnxp42sxrg-qemu-9.1.2/share/qemu/edk2-arm-vars.fd
-/nix/store/sq4s9m7n5nj6asjddbbr46wnxp42sxrg-qemu-9.1.2/share/qemu/edk2-riscv-vars.fd
-/nix/store/sq4s9m7n5nj6asjddbbr46wnxp42sxrg-qemu-9.1.2/share/qemu/edk2-i386-vars.fd
 ```
 
 </details>
