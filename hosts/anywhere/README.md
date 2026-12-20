@@ -73,7 +73,7 @@ Lastly, run `nix flake lock` which downloads the flake dependencies and creates 
 
 ### 1.3. (Optional) Testing
 
-When you think you're done, it's recommended you test your configuration first in a VM. You must first comment out the `./hardware-configuration.nix` path in the `flake.nix` file otherwise it will error. Then run the following command with the path and name of your configuration.
+When you think you're done, it's recommended you test your configuration first in a VM. You must first comment out the `./hardware.nix` path in the `flake.nix` file otherwise it will error. Then run the following command with the path and name of your configuration.
 
 ```
 nix run github:nix-community/nixos-anywhere -- --flake <path to configuration>#<configuration-name> --vm-test
@@ -92,20 +92,20 @@ The following command will swap the Linux kernel on the VPS, partition the drive
 <!-- ```
 nix run github:nix-community/nixos-anywhere -- \
   --kexec "$(nix build --print-out-paths github:Ekhorn/nixos-images#packages.x86_64-linux.kexec-installer-nixos-unstable-noninteractive)/nixos-kexec-installer-noninteractive-x86_64-linux.tar.gz" \
-  --generate-hardware-config nixos-generate-config ./hardware-configuration.nix \
+  --generate-hardware-config nixos-generate-config ./hardware.nix \
   --flake <path to configuration>#<configuration-name> root@<ip address>
 ``` -->
 
 ```
 nix run github:nix-community/nixos-anywhere -- \
-  --generate-hardware-config nixos-generate-config ./hardware-configuration.nix --no-substitute-on-destination \
+  --generate-hardware-config nixos-generate-config ./hardware.nix --no-substitute-on-destination \
   --flake <path to configuration>#<configuration-name> root@<ip address>
 ```
 
 ```
 nix run github:nix-community/nixos-anywhere -- \
   --kexec "$(nix build --print-out-paths github:nix-community/nixos-images#packages.aarch64-linux.kexec-installer-nixos-unstable-noninteractive)/nixos-kexec-installer-noninteractive-aarch64-linux.tar.gz" \
-  --generate-hardware-config nixos-generate-config ./hardware-configuration.nix --no-substitute-on-destination \
+  --generate-hardware-config nixos-generate-config ./hardware.nix --no-substitute-on-destination \
   --flake <path to configuration>#<configuration-name> root@<ip address>
 ```
 

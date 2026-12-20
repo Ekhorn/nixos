@@ -12,7 +12,7 @@ let
 in
 {
   imports = [
-    ./hardware-configuration.nix
+    ./hardware.nix
     inputs.home-manager.nixosModules.home-manager
   ]
   ++ (builtins.attrValues outputs.nixosModules);

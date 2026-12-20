@@ -6,7 +6,7 @@
 
 {
   imports = [
-    ./hardware-configuration.nix
+    ./hardware.nix
     ../../modules/nixos/tailscale.nix
     ../../modules/nixos/user.nix
   ];

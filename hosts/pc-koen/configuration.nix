@@ -8,7 +8,7 @@
 
 {
   imports = [
-    ./hardware-configuration.nix
+    ./hardware.nix
     inputs.home-manager.nixosModules.home-manager
     ../../modules/nixos/nvidia.nix
   ]

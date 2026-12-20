@@ -29,7 +29,7 @@ For disko-managed hosts, declare the layout and mounts in disko. `--phases disko
 Generating the hardware config is only needed on initial installation. To regenerate it run the following on the installed host:
 
 ```sh
-sudo nixos-generate-config --no-filesystems --show-hardware-config > hosts/<host>/hardware-configuration.nix
+sudo nixos-generate-config --no-filesystems --show-hardware-config > hosts/<host>/hardware.nix
 ```
 
 Without a second system, boot the target from the NixOS installer USB:
@@ -184,7 +184,7 @@ lsblk -f -o NAME,UUID,FSTYPE,SIZE
 Set drive to mount
 
 ```sh
-hx hosts/<host>/hardware-configuration.nix
+hx hosts/<host>/hardware.nix
 ```
 
 ```nix

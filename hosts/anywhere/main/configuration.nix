@@ -26,7 +26,7 @@ in
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
     (modulesPath + "/profiles/qemu-guest.nix")
-    ./hardware-configuration.nix
+    ./hardware.nix
     ./headscale.nix
     ./nextcloud.nix
     ./nginx.nix
