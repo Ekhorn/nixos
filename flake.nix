@@ -43,24 +43,13 @@
 
       forAllSystems = f: stable.lib.genAttrs systems (system: f system stable.legacyPackages.${system});
 
-      mkAnywhere =
-        configuration: device:
-        stable.lib.nixosSystem {
-          modules = [
-            configuration
-            {
-              disko.devices.disk.main.device = if device != null then device else "/dev/vda";
-            }
-          ];
-          specialArgs = { inherit inputs outputs; };
-        };
       mkNixos =
-        configuration: overlays:
+        configuration:
         stable.lib.nixosSystem {
           modules = [
             configuration
             {
-              nixpkgs.overlays = import overlays { inherit inputs; };
+              nixpkgs.overlays = import ./overlays { inherit inputs; };
               # Let 'nixos-version --json' know about the Git revision of this flake.
               # Ref https://www.tweag.io/blog/2020-07-31-nixos-flakes/#hermetic-evaluation
               system.configurationRevision = stable.lib.mkIf (self ? rev) self.rev;
@@ -71,17 +60,11 @@
             inherit inputs outputs;
           };
         };
-      mkPi =
-        configuration: overlays:
-        mkNixos {
-          imports = [
-            configuration
-            inputs.nixos-hardware.nixosModules.raspberry-pi-4
-          ];
-        } overlays;
       mkShell = file: pkgs: import file { inherit pkgs; };
 
       mkVmRunner = import ./lib/vm-runner.nix { inherit (stable) lib; };
+      vmPackages =
+        system: pkgs: builtins.mapAttrs (host: mkVmRunner system pkgs) self.nixosConfigurations;
     in
     {
       apps = forAllSystems (
@@ -107,15 +90,15 @@
       homeManagerModules = import ./modules/home-manager;
 
       nixosConfigurations = {
-        emu = mkNixos ./hosts/emu/configuration.nix ./overlays;
-        laptop-koen = mkNixos ./hosts/laptop-koen/configuration.nix ./overlays;
-        pc-koen = mkNixos ./hosts/pc-koen/configuration.nix ./overlays;
-        toshiba = mkNixos ./hosts/toshiba/configuration.nix ./overlays;
-        tuxtop = mkAnywhere ./hosts/tuxtop/configuration.nix "/dev/nvme0n1";
-        pi = mkPi ./hosts/pi/configuration.nix ./overlays;
-        main = mkAnywhere ./hosts/anywhere/main/configuration.nix "/dev/sda";
-        spaced = mkAnywhere ./hosts/anywhere/spaced/configuration.nix "/dev/sda";
-        anywhere = mkAnywhere ./hosts/anywhere/template/configuration.nix "/dev/sda";
+        emu = mkNixos ./hosts/emu/configuration.nix;
+        laptop-koen = mkNixos ./hosts/laptop-koen/configuration.nix;
+        pc-koen = mkNixos ./hosts/pc-koen/configuration.nix;
+        toshiba = mkNixos ./hosts/toshiba/configuration.nix;
+        tuxtop = mkNixos ./hosts/tuxtop/configuration.nix;
+        pi = mkNixos ./hosts/pi/configuration.nix;
+        main = mkNixos ./hosts/main/configuration.nix;
+        spaced = mkNixos ./hosts/spaced/configuration.nix;
+        anywhere = mkNixos ./hosts/template/configuration.nix;
       };
 
       nixosModules = import ./modules/nixos;
@@ -123,7 +106,7 @@
       packages = forAllSystems (
         system: pkgs:
         stable.lib.optionalAttrs ((stable.lib.systems.elaborate system).isLinux) (
-          builtins.mapAttrs (host: mkVmRunner system pkgs) self.nixosConfigurations
+          vmPackages system pkgs
           // {
             dev-vm = import ./packages/dev-vm.nix {
               inherit pkgs system microvm;
@@ -133,6 +116,11 @@
             nixos-anywhere = pkgs.callPackage "${inputs.nixos-anywhere-src}/src" { };
           }
         )
+      );
+
+      checks = forAllSystems (
+        system: pkgs:
+        stable.lib.optionalAttrs ((stable.lib.systems.elaborate system).isLinux) (vmPackages system pkgs)
       );
 
       debug = {

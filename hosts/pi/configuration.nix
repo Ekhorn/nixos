@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   pkgs,
   ...
 }:
@@ -7,9 +8,11 @@
 {
   imports = [
     ./hardware.nix
+    ../../modules/nixos/build-vm.nix
     ../../modules/nixos/remote/default.nix
     ../../modules/nixos/tailscale.nix
     ../../modules/nixos/user.nix
+    inputs.nixos-hardware.nixosModules.raspberry-pi-4
   ];
 
   # Resolves color inversion issue

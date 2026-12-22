@@ -12,7 +12,9 @@
     ./hardware.nix
     inputs.disko.nixosModules.disko
   ]
-  ++ (builtins.attrValues (import ../../../modules/nixos/anywhere));
+  ++ (builtins.attrValues (import ../../modules/nixos/anywhere));
+
+  disko.devices.disk.main.device = "/dev/sda";
 
   environment.systemPackages = map lib.lowPrio [ ];
 

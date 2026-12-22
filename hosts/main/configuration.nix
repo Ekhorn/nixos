@@ -33,7 +33,9 @@ in
     inputs.disko.nixosModules.disko
     inputs.home-manager.nixosModules.home-manager
   ]
-  ++ (builtins.attrValues (import ../../../modules/nixos/anywhere));
+  ++ (builtins.attrValues (import ../../modules/nixos/anywhere));
+
+  disko.devices.disk.main.device = "/dev/sda";
 
   environment.systemPackages = map lib.lowPrio [ ];
 

@@ -13,6 +13,7 @@
     (modulesPath + "/profiles/qemu-guest.nix")
     ../../modules/nixos/ssh.nix
     ../../modules/nixos/user.nix
+    ../../modules/nixos/build-vm.nix
     ../../modules/nixos/remote/default.nix
   ];
 
@@ -26,6 +27,7 @@
 
   networking.hostName = "tuxtop";
   networking.networkmanager.enable = true;
+  programs.zsh.enable = true;
 
   swapDevices = [
     {
@@ -39,6 +41,5 @@
   time.timeZone = "Europe/Amsterdam";
 
   user.enable = true;
-  user.shell = pkgs.bash;
   user.username = "koen";
 }

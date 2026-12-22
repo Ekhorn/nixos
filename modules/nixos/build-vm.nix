@@ -1,4 +1,9 @@
-{ lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   user = "test";
@@ -50,11 +55,11 @@ in
     # qemu-vm overrides luks, swap and fileSystems but not resumeDevice:
     # resume= would hang the initrd waiting for /dev/mapper/crypted.
     boot.resumeDevice = lib.mkVMOverride "";
+    programs.zsh.enable = lib.mkVMOverride true;
     user.username = lib.mkVMOverride user;
     users.users.${user} = {
       initialPassword = lib.mkVMOverride "test";
     };
-    home-manager.users.test.home.username = lib.mkVMOverride user;
 
     # Non-essential overwrites
     services.avahi.enable = lib.mkVMOverride false;
@@ -66,5 +71,9 @@ in
     };
 
     system.autoUpgrade.enable = lib.mkVMOverride false;
+  }
+  // lib.optionalAttrs (config ? home-manager) {
+    # Hosts without Home Manager do not declare this option.
+    home-manager.users.test.home.username = lib.mkVMOverride user;
   };
 }
