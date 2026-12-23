@@ -1,12 +1,19 @@
 { lib }:
 
 let
+  revPattern = "[A-Za-z0-9]+([._/-][A-Za-z0-9]+)*";
+  revCommand = cmd: "^git --no-pager --no-optional-locks ${cmd} ${revPattern}$";
+
   gated = {
     terminal = {
       default = "confirm";
       always_allow = [
         { pattern = "^git --no-optional-locks status$"; }
         { pattern = "^git --no-optional-locks --no-pager diff( --cached)?$"; }
+        { pattern = revCommand "show"; }
+        { pattern = revCommand "log"; }
+        { pattern = revCommand "diff"; }
+        { pattern = revCommand "rev-parse"; }
       ];
       always_deny = [ ];
       always_confirm = [ ];
