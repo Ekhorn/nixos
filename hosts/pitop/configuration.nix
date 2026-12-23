@@ -57,7 +57,7 @@
     touch-ft5406.enable = false; # Configured in the firmware
   };
 
-  networking.hostName = "pi";
+  networking.hostName = "pitop";
   networking.networkmanager.enable = true;
 
   # Graphical environment for the thin client

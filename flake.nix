@@ -91,14 +91,14 @@
 
       nixosConfigurations = {
         emu = mkNixos ./hosts/emu/configuration.nix;
-        laptop-koen = mkNixos ./hosts/laptop-koen/configuration.nix;
-        pc-koen = mkNixos ./hosts/pc-koen/configuration.nix;
+        worktop = mkNixos ./hosts/worktop/configuration.nix;
+        desktop = mkNixos ./hosts/desktop/configuration.nix;
         toshiba = mkNixos ./hosts/toshiba/configuration.nix;
         tuxtop = mkNixos ./hosts/tuxtop/configuration.nix;
-        pi = mkNixos ./hosts/pi/configuration.nix;
+        pitop = mkNixos ./hosts/pitop/configuration.nix;
         main = mkNixos ./hosts/main/configuration.nix;
         spaced = mkNixos ./hosts/spaced/configuration.nix;
-        anywhere = mkNixos ./hosts/template/configuration.nix;
+        template = mkNixos ./hosts/template/configuration.nix;
       };
 
       nixosModules = import ./modules/nixos;

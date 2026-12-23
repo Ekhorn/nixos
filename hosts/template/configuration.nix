@@ -18,7 +18,7 @@
 
   environment.systemPackages = map lib.lowPrio [ ];
 
-  networking.hostName = "anywhere";
+  networking.hostName = "template";
 
   services.openssh = {
     enable = true;

@@ -16,7 +16,7 @@ References
 
 ```sh
 # Don't forget to set a password
-nixos-rebuild --target-host user@<ip-address> --sudo switch --flake .#pi
+nixos-rebuild --target-host user@<ip-address> --sudo switch --flake .#pitop
 ```
 
 ### Manual firmware configuration

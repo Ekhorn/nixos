@@ -24,7 +24,7 @@
     users.${config.user.username} = import ./home.nix;
   };
 
-  networking.hostName = "laptop-koen";
+  networking.hostName = "worktop";
   networking.networkmanager.enable = true;
 
   nixpkgs.overlays = [

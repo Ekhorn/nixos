@@ -25,7 +25,7 @@
     users.${config.user.username} = import ./home.nix;
   };
 
-  networking.hostName = "pc-koen";
+  networking.hostName = "desktop";
   networking.networkmanager.enable = true;
   networking.firewall.interfaces.enp7s0.allowedTCPPorts = [
     42420

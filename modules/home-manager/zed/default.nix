@@ -58,12 +58,12 @@ in
       };
       language_models = {
         ollama = {
-          api_url = "http://pc-koen:32103";
+          api_url = "http://desktop:32103";
           auto_discover = true;
         };
         openai_compatible = {
           gufo = {
-            api_url = "http://pc-koen:32100/v1";
+            api_url = "http://desktop:32100/v1";
           };
         };
       };
